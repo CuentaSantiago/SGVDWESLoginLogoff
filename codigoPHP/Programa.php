@@ -17,7 +17,7 @@ if (isset($_REQUEST['Cancelar'])) {
         <link rel="shortcut icon" type="image/jpg" href="webroot/favicon/favicon.ico">
         <link rel="stylesheet" type="text/css" href="webroot/css/estilos.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <title>Santiago González Vicente</title>
+        <title>Programa</title>
     </head>
     <body>
         <nav>
