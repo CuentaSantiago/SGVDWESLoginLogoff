@@ -90,12 +90,12 @@ finally {
                 <div>
                     <form name="input" action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post">
                         <!-- Mostrar los datos tecleados correctamente en intentos anteriores (en los value) -->
-                        Usuario: <input type="text" name="TUsuario" value="<?php htmlspecialchars($aRespuestas['Usuario']); ?>" class="Obligatorio"/><br>
+                        Usuario: <input type="text" name="TUsuario" value="<?php htmlspecialchars($aRespuestas['Usuario']); ?>" class="Obligatorio" maxlength="8"/><br>
                         <?php
                         // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                         if(!empty($aErrores['Usuario'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['Usuario']}</span>";}
                         ?>
-                        Contraseña: <input type="password" name="TPassword" value="<?php htmlspecialchars($aRespuestas['Password']); ?>" class="Obligatorio"/>
+                        Contraseña: <input type="password" name="TPassword" value="<?php htmlspecialchars($aRespuestas['Password']); ?>" class="Obligatorio" maxlength="8"/>
                         <?php
                         // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                         if(!empty($aErrores['Password'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['Password']}</span>";}
@@ -109,7 +109,7 @@ finally {
             <p><time datetime="2026-10-22">2026-2027</time> IES LOS SAUCES. ©Todos los derechos reservados</p>
             <p>Santiago González Vicente. 14/09/2026</p> 
             <a href="https://github.com/CuentaSantiago/SGVTema5ProyectoLogInLogOff"><i class="fa fa-github" style="font-size:40px; margin-right: 15px;"></i></a>
-            <a href="../../indexProyectoDWES.php"><i class="fa fa-home" style="font-size:40px; margin-right: 15px;"></i></a>
+            <a href="../indexProyectoLoginLogoff.php"><i class="fa fa-home" style="font-size:40px; margin-right: 15px;"></i></a>
             </div>
         </footer>
     </body>
