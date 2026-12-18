@@ -1,12 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['usuarioDAW2SGVAppLoginLogoff'])) {
-    header("Location: Login.php");
-    exit;
-}
-if (isset($_REQUEST['Cancelar'])) {
-    header("Location: ./Programa.php");
-}
+require_once '../config/configApp.php';
+require_once '../'.$AControladores['inicioPrivado'];
 ?>
 <!DOCTYPE html>
 <html lang="es">

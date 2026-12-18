@@ -7,7 +7,7 @@ if (!isset($_SESSION['paginaEnCurso'])) {
     exit();
 }
  else {
-    header("Location: ".$AVistas[$_SESSION['paginaEnCurso']]);
+    header("Location: ".$_SESSION['paginaEnCurso']);
     exit();
  }
 ?>

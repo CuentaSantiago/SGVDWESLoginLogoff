@@ -1,6 +1,6 @@
 <?php
 require_once '../config/configApp.php';
-require_once '../'.$AControladores[$_SESSION ['paginaEnCurso']];
+require_once '../'.$AControladores['Login'];
 ?>
 <!doctype html>
 <html lang="es">
@@ -16,7 +16,7 @@ require_once '../'.$AControladores[$_SESSION ['paginaEnCurso']];
         <header>
             <div>
                 <img src="webroot/images/images.png" alt="Logo"/>
-                <h1>Tema 5 Aplicacion Log In Log Off</h1>
+                <h1>Aplicacion Log In Log Off</h1>
             </div>
         </header>
         <main>
@@ -24,12 +24,12 @@ require_once '../'.$AControladores[$_SESSION ['paginaEnCurso']];
                 <div>
                     <form name="input" action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post">
                         <!-- Mostrar los datos tecleados correctamente en intentos anteriores (en los value) -->
-                        Usuario: <input type="text" name="TUsuario" value="<?php htmlspecialchars($aRespuestas['Usuario']); ?>" class="Obligatorio" maxlength="8"/><br>
+                        Usuario: <input type="text" name="TUsuario" value="<?php echo !empty($_POST["TUsuario"]) && empty($aErrores["Usuario"]) ? $_POST["TUsuario"] : ''; ?>" class="Obligatorio" maxlength="8"/><br>
                         <?php
                         // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                         if(!empty($aErrores['Usuario'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['Usuario']}</span>";}
                         ?>
-                        Contraseña: <input type="password" name="TPassword" value="<?php htmlspecialchars($aRespuestas['Password']); ?>" class="Obligatorio" maxlength="8"/>
+                        Contraseña: <input type="password" name="TPassword" value="<?php echo !empty($_POST["TPassword"]) && empty($aErrores["Password"]) ? $_POST["TPassword"] : ''; ?>" class="Obligatorio" maxlength="8"/>
                         <?php
                         // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                         if(!empty($aErrores['Password'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['Password']}</span>";}

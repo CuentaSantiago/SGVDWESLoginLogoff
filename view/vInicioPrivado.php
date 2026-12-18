@@ -1,8 +1,6 @@
 <?php
-session_start();
-if (isset($_REQUEST['Cancelar'])) {
-    header("Location: ../indexProyectoLoginLogoff.php");
-}
+require_once '../config/configApp.php';
+require_once '../'.$AControladores['inicioPrivado'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -17,31 +15,29 @@ if (isset($_REQUEST['Cancelar'])) {
         <link rel="shortcut icon" type="image/jpg" href="webroot/favicon/favicon.ico">
         <link rel="stylesheet" type="text/css" href="webroot/css/estilos.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <title>Programa</title>
+            <title>Inicio Privado</title>
     </head>
     <body>
-        <nav>
-            <img class="Logo" src="webroot/images/images.png" alt="Logo"/>
-            <h1>Proyecto login y logoff tema 5</h1>
-        </nav>
+        <header>
+            <div>
+                <img src="webroot/images/images.png" alt="Logo"/>
+                <h1>Aplicacion Log In Log Off</h1>
+            </div>
+        </header>
         <div>
-            <div>
-                <h2>Esquema</h2>
-                <h3><a href="webroot/images/esquema.png" target="_blank" rel="noopener">Enlace</a></h3>
-            </div>
-            <div>
-                <h2>Detalles</h2>
-                <h3><a href="Detalles.php">Enlace</a></h3>
-            </div>
-            <div>
-                <h2>Tabla departamentos</h2>
-                <h3><a href="TablaDepartamentos.php">Enlace</a></h3>
-            </div>
-            <div>
-                <h2>Editar Perfil</h2>
-                <h3><a href="editarPerfil.php">Enlace</a></h3>
-            </div>
-            <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post">
+            <form name="input" action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post">
+                <div>
+                    <h2>Detalles</h2>
+                    <input type="submit" name="Detalles" value="Detalles" style="background-color: #D3C70B; color: black;"/>
+                </div>
+                <div>
+                    <h2>Tabla departamentos</h2>
+                    <input type="submit" name="departamentos" value="departamentos"/>
+                </div>
+                <div>
+                    <h2>Editar Perfil</h2>
+                    <input type="submit" name="Perfil" value="Perfil"/>
+                </div>
                 <div class="botones"><input type="submit" name="Cancelar" value="Cancelar"/></div>
             </form> 
         </div>

@@ -1,31 +1,28 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-require_once '../config/ConexionDB_Users.php'; //archivo para conexion a la base de datos
+require_once '../config/configDBPDO.php'; //archivo para conexion a la base de datos
 require_once'../core/231018libreriaValidacion.php'; //archivo para validaciones
-$miDB = new PDO($host,$USER,$PASSWORD); //conexion a la base de datos
 // Inicialización de variables
 $entradaOk = true; // Variable que nos indica que todo va bien
+session_start();
+if (isset($_POST['Cancelar'])) {
+    $_SESSION['paginaAnterior'] = $_SESSION['paginaEnCurso'];
+    $_SESSION['paginaEnCurso'] = $AVistas['inicioPublico'];
+    header('Location: ../indexProyectoLoginLogoff.php');
+    exit;
+}
 $aErrores = [
     'Usuario' => '',
     'Password' => ''
-]; // Array donde recogemos los mensajes de error
-$aRespuestas = [
-    'Usuario' => '',
-    'Password' => '',
-    'DescUsuario' => '',
-    'FechaHoraUltimaConexion' => '',
-    'NumConexiones' => '',
-    'Perfil' => '',
-    'ImagenUsuario' => ''
-]; // Array donde recogeremos las respuestas correctas (si $entradaOK)
+];
+if (isset($_POST['Cancelar'])) {
+    $_SESSION['paginaAnterior'] = $_SESSION['paginaEnCurso'];
+    $_SESSION['paginaEnCurso'] = $AVistas['inicioPublico'];
+    header("Location: ../indexProyectoLoginLogoff.php");
+}
 if(isset($_POST["submit"])){
     // Validamos los datos para cada campo del formulario.
-    $aRespuestas['Usuario'] = $_POST['TUsuario'] ?? '';
-    $aRespuestas['Password'] = $_POST['TPassword'] ?? '';
-    $aErrores['Usuario'] = validacionFormularios::comprobarAlfabetico($aRespuestas['Usuario'],100,0,1);// comprobamos si hay algun error.
-    $aErrores['Password'] = validacionFormularios::comprobarAlfabetico($aRespuestas['Password'],100,0,1);// comprobamos si hay algun error.
+    $aErrores['Usuario'] = validacionFormularios::comprobarAlfabetico($_POST['TUsuario'] ?? '',100,0,1);// comprobamos si hay algun error.
+    $aErrores['Password'] = validacionFormularios::comprobarAlfabetico($_POST['TPassword'] ?? '',100,0,1);// comprobamos si hay algun error.
     foreach ($aErrores as $campo => $valor) {
         if($valor !== null){
             $entradaOk = false;
@@ -37,6 +34,11 @@ if(isset($_POST["submit"])){
 // Tratamiento del formulario
 try{
     if($entradaOk){
+        $miDB = new PDO($host,$USER,$PASSWORD); //conexion a la base de datos
+        $aRespuestas=[
+            'Usuario' => $_POST['TUsuario'],
+            'Password' => $_POST['TPassword'],
+        ];
         $resultadoConsulta = $miDB->prepare("select * from T01_Usuario where BINARY T01_CodUsuario = :usuario and BINARY T01_Password = SHA2(:password, 256)");//consulta
         $ActualizacionConsulta = $miDB->prepare("update T01_Usuario set T01_NumConexiones=T01_NumConexiones+1, T01_FechaHoraUltimaConexion=now() WHERE BINARY T01_CodUsuario = :usuario");//consulta
         if($resultadoConsulta->execute([
@@ -51,12 +53,12 @@ try{
             $aRespuestas['NumConexiones']=$registro->T01_NumConexiones;
             $aRespuestas['Perfil']=$registro->T01_Perfil;
             $aRespuestas['ImagenUsuario']=$registro->T01_ImagenUsuario;
-            session_start();
             $_SESSION['usuarioDAW2SGVAppLoginLogoff']=$aRespuestas;
             $aRespuestas['Password']="";
             $aRespuestas['Usuario']="";
-            setcookie('sessionID', $_SESSION['SSL_SESSION_ID']);
-            header("Location: ./Programa.php");
+            $_SESSION['paginaAnterior']=$_SESSION['paginaEnCurso'];
+            $_SESSION['paginaEnCurso']=$AVistas['inicioPrivado'];
+            header("Location: ../".$_SESSION['paginaEnCurso']);
             exit();
         }
     }
@@ -67,6 +69,7 @@ finally {
 // Cierra la conexion con la base de datos
     unset($resultadoConsulta);
 }
+
 /* 
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
