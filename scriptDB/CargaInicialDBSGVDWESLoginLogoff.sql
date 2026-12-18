@@ -1,5 +1,5 @@
 USE DBSGVDWESProyectoLoginLogoff;
-INSERT INTO T02_DEPARTAMENTO () VALUES
+INSERT INTO T02_Departamento () VALUES
   ('ADM', 'Administración', '2024-01-15 09:00:00', 125000.00, NULL),
   ('COM', 'Comercial',      '2024-01-15 09:00:00', 240000.00, NULL),
   ('FIN', 'Finanzas',       '2024-01-15 09:00:00', 180000.00, '2024-07-28 10:00:00'),
